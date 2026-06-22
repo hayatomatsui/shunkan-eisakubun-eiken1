@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>瞬間英作文 ｜ 2者間の関係（英検1級）</title>
+<style>
+:root{
+  --bg:#f4f5fb; --card:#ffffff; --text:#1d2233; --muted:#6b7280; --line:#e7e8f0;
+  --accent:#4f46e5; --accent-2:#6366f1; --accent-soft:#eef2ff;
+  --good:#15a34a; --good-soft:#dcfce7; --bad:#e11d48; --bad-soft:#ffe4e6;
+  --badge:#eef2ff; --badge-text:#4338ca;
+  --shadow:0 8px 30px rgba(25,28,60,.08); --shadow-sm:0 2px 8px rgba(25,28,60,.06);
+  --radius:18px;
+}
+[data-theme="dark"]{
+  --bg:#0e1120; --card:#191d2e; --text:#e9ebf5; --muted:#99a0b5; --line:#2a3048;
+  --accent:#818cf8; --accent-2:#a5b4fc; --accent-soft:#222748;
+  --good:#34d399; --good-soft:#10261d; --bad:#fb7185; --bad-soft:#2c1622;
+  --badge:#262c4d; --badge-text:#c7d2fe;
+  --shadow:0 8px 30px rgba(0,0,0,.45); --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px calc(40px + env(safe-area-inset-bottom));}
+
+/* Header */
+header{
+  position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(160%) blur(10px); border-bottom:1px solid var(--line);
+}
+.hbar{max-width:760px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px;}
+.brand{display:flex; flex-direction:column; line-height:1.15; cursor:pointer;}
+.brand b{font-size:15px; letter-spacing:.02em;}
+.brand span{font-size:11px; color:var(--muted);}
+.spacer{flex:1}
+.hbtn{
+  display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px;
+  background:var(--card); border:1px solid var(--line); font-size:13px; font-weight:600; box-shadow:var(--shadow-sm);
+}
+.hbtn.active{background:var(--accent); color:#fff; border-color:transparent;}
+.mini-prog{font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap;}
+
+/* Generic */
+.view{display:none; animation:fade .25s ease both;}
+.view.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+h2.section{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.06em; margin:26px 4px 10px;}
+
+/* Home */
+.hero{padding:26px 22px; text-align:center; margin-top:18px;}
+.ring-wrap{position:relative; width:148px; height:148px; margin:4px auto 6px;}
+.ring{transform:rotate(-90deg);}
+.ring-bg{fill:none; stroke:var(--line); stroke-width:11;}
+.ring-fg{fill:none; stroke:url(#grad); stroke-width:11; stroke-linecap:round; transition:stroke-dashoffset .6s cubic-bezier(.3,1,.4,1);}
+.ring-num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.ring-num b{font-size:30px; font-weight:800; letter-spacing:.02em;}
+.ring-num small{font-size:12px; color:var(--muted); margin-top:-2px;}
+.hero h1{font-size:19px; margin:8px 0 2px;}
+.hero p{font-size:13px; color:var(--muted); margin:0;}
+
+.panel{padding:16px 16px 18px; margin-top:14px;}
+.chips{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{
+  display:inline-flex; align-items:center; gap:7px; padding:9px 13px; border-radius:12px;
+  background:var(--bg); border:1px solid var(--line); font-size:13px; font-weight:600; transition:.15s;
+}
+.chip .cnt{font-size:11px; font-weight:700; color:var(--muted);}
+.chip.sel{background:var(--accent-soft); border-color:var(--accent); color:var(--badge-text);}
+.chip.sel .cnt{color:var(--accent);}
+.seg{display:flex; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px;}
+.seg button{flex:1; padding:9px 6px; border-radius:9px; font-size:13px; font-weight:600; color:var(--muted);}
+.seg button.sel{background:var(--card); color:var(--text); box-shadow:var(--shadow-sm);}
+.row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.switch{position:relative; width:48px; height:28px; flex:none;}
+.switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; inset:0; background:var(--line); border-radius:999px; transition:.2s;}
+.slider:before{content:""; position:absolute; height:22px; width:22px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.switch input:checked + .slider{background:var(--accent);}
+.switch input:checked + .slider:before{transform:translateX(20px);}
+.lbl b{font-size:14px;} .lbl span{font-size:12px; color:var(--muted);}
+
+.cta{
+  display:block; width:100%; margin-top:18px; padding:16px; border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;
+  font-size:16px; font-weight:800; letter-spacing:.04em; box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 40%, transparent);
+  transition:transform .1s, filter .15s;
+}
+.cta:active{transform:translateY(1px) scale(.995);}
+.cta:disabled{filter:grayscale(.6) opacity(.6); cursor:not-allowed; box-shadow:none;}
+.subtle-links{display:flex; justify-content:center; gap:18px; margin-top:16px;}
+.subtle-links button{font-size:12.5px; color:var(--muted); font-weight:600; text-decoration:underline; text-underline-offset:3px;}
+
+/* Study */
+.study-top{display:flex; align-items:center; gap:12px; margin:16px 2px 12px;}
+.qbar{flex:1; height:8px; background:var(--line); border-radius:999px; overflow:hidden;}
+.qbar > i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:999px; transition:width .3s;}
+.qcount{font-size:12px; color:var(--muted); font-weight:700; white-space:nowrap;}
+.xbtn{font-size:13px; color:var(--muted); font-weight:700;}
+
+.qcard{padding:20px 20px 22px; min-height:300px; display:flex; flex-direction:column;}
+.qhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.badge{font-size:11.5px; font-weight:700; color:var(--badge-text); background:var(--badge); padding:4px 10px; border-radius:999px;}
+.dots{display:flex; gap:4px; margin-left:auto;}
+.dots i{width:8px; height:8px; border-radius:50%; background:var(--line);}
+.dots i.on{background:var(--good);}
+.ja{font-size:22px; font-weight:700; margin:18px 2px 6px; line-height:1.5;}
+.hintbtn{align-self:flex-start; font-size:12.5px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:6px 12px; border-radius:999px; margin-top:6px;}
+.hint{display:none; margin-top:10px; padding:11px 13px; border-radius:12px; background:var(--bg); border:1px dashed var(--line); font-size:13.5px;}
+.hint.show{display:block;}
+.hint .pat{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-weight:700; color:var(--accent);}
+.hint .mean{color:var(--muted); margin-top:2px; font-size:12.5px;}
+.answer-input{
+  width:100%; margin-top:16px; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+  background:var(--bg); color:var(--text); font-size:15px; resize:none; min-height:52px; line-height:1.5;
+}
+.answer-input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+.spacer{flex:1; min-height:14px;}
+
+.reveal-area{margin-top:8px;}
+.en{
+  font-size:20px; font-weight:700; padding:16px 16px; border-radius:12px; line-height:1.5;
+  background:var(--good-soft); border:1px solid color-mix(in srgb,var(--good) 30%, transparent); animation:fade .25s ease both;
+}
+.en .word{color:var(--text);}
+.match-tag{display:inline-block; margin-top:10px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;}
+.match-tag.ok{background:var(--good-soft); color:var(--good);}
+.match-tag.no{background:var(--bad-soft); color:var(--bad);}
+.notes{margin-top:12px;}
+.note{display:flex; gap:8px; font-size:12.5px; color:var(--muted); background:var(--bg); border-radius:10px; padding:9px 11px; margin-top:7px; border:1px solid var(--line);}
+.note b{color:var(--accent);}
+
+.actions{display:flex; gap:10px; margin-top:18px;}
+.btn{flex:1; padding:15px; border-radius:13px; font-size:15.5px; font-weight:800; transition:transform .1s, filter .15s; border:1px solid transparent;}
+.btn:active{transform:translateY(1px);}
+.btn-show{background:var(--accent); color:#fff;}
+.btn-bad{background:var(--bad-soft); color:var(--bad); border-color:color-mix(in srgb,var(--bad) 25%, transparent);}
+.btn-good{background:var(--good); color:#fff;}
+.khint{text-align:center; font-size:11.5px; color:var(--muted); margin-top:12px;}
+kbd{font-family:inherit; font-size:11px; background:var(--bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-weight:700;}
+
+/* Summary */
+.summary{padding:30px 22px; text-align:center;}
+.summary .big{font-size:42px;}
+.summary h2{margin:6px 0 2px; font-size:20px;}
+.summary p{color:var(--muted); margin:0 0 18px; font-size:13.5px;}
+.stat-grid{display:flex; gap:10px; margin:18px 0;}
+.stat{flex:1; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:14px 8px;}
+.stat b{display:block; font-size:24px; font-weight:800;}
+.stat span{font-size:11.5px; color:var(--muted);}
+
+/* List */
+.search{width:100%; margin:16px 0 6px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:14px;}
+.search:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+.list-filter{display:flex; gap:8px; margin:8px 0 4px; flex-wrap:wrap;}
+.list-meta{font-size:12px; color:var(--muted); font-weight:700; margin:8px 4px 0;}
+.catgroup{margin-top:18px;}
+.catgroup > h3{font-size:13px; font-weight:800; margin:0 4px 8px; color:var(--accent);}
+.list-head{display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:8px 16px; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--muted); border-bottom:1px solid var(--line);}
+.lrow{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; padding:13px 16px; border-bottom:1px solid var(--line);}
+.lrow:last-child{border-bottom:none;}
+.lrow.mastered{background:color-mix(in srgb,var(--good-soft) 50%, transparent);}
+.lrow .lja{font-size:14.5px; font-weight:600; line-height:1.5;}
+.lrow .len{font-size:14px; color:var(--text); line-height:1.5;}
+.lrow.hide-en .len{filter:blur(5px); user-select:none; cursor:pointer;}
+.ldots{display:flex; gap:3px; margin-top:7px;}
+.ldots i{width:7px; height:7px; border-radius:50%; background:var(--line);}
+.ldots i.on{background:var(--good);}
+.empty{text-align:center; color:var(--muted); padding:40px 20px; font-size:14px;}
+@media(max-width:560px){
+  .list-head{display:none;}
+  .lrow{grid-template-columns:1fr; gap:5px; padding:12px 14px;}
+  .lrow .len{color:var(--muted);}
+  .lrow.hide-en .len{color:var(--muted);}
+}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px);
+  background:var(--text); color:var(--bg); padding:11px 18px; border-radius:999px; font-size:13px; font-weight:700;
+  opacity:0; pointer-events:none; transition:.25s; z-index:50; box-shadow:var(--shadow);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+@media (max-width:480px){ .ja{font-size:20px;} .en{font-size:18px;} .hero{padding:22px 16px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="brand" id="goHome">
+      <b>瞬間英作文ドリル</b>
+      <span>2者間の関係 ｜ 英検1級スピーチ用</span>
+    </div>
+    <div class="spacer"></div>
+    <span class="mini-prog" id="miniProg">— / —</span>
+    <button class="hbtn" id="navList">一覧</button>
+    <button class="hbtn" id="themeBtn" title="テーマ切替">🌙</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- HOME -->
+  <section id="home" class="view active">
+    <div class="card hero">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 148 148" width="148" height="148">
+          <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent-2)"/>
+          </linearGradient></defs>
+          <circle class="ring-bg" cx="74" cy="74" r="64"/>
+          <circle class="ring-fg" id="ringFg" cx="74" cy="74" r="64"/>
+        </svg>
+        <div class="ring-num"><b id="ringPct">0%</b><small id="ringSub">マスター 0/0</small></div>
+      </div>
+      <h1>全例文を「瞬間」で言えるように</h1>
+      <p>日本語を見て英語を作る → 答え合わせ → 自己採点</p>
+    </div>
+
+    <h2 class="section">出題範囲</h2>
+    <div class="card panel">
+      <div class="chips" id="catChips"></div>
+    </div>
+
+    <h2 class="section">並び順</h2>
+    <div class="card panel">
+      <div class="seg" id="orderSeg">
+        <button data-order="seq" class="sel">順番</button>
+        <button data-order="random">ランダム</button>
+        <button data-order="weak">苦手優先</button>
+      </div>
+      <div class="row" style="margin-top:16px;">
+        <div class="lbl"><b>未マスターのみ出題</b><br><span>覚えた例文を除いて、残りに集中</span></div>
+        <label class="switch"><input type="checkbox" id="onlyUn"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <button class="cta" id="startBtn">学習をはじめる</button>
+    <div class="subtle-links">
+      <button id="toListLink">📖 例文一覧を見る</button>
+      <button id="resetLink">↺ 進捗をリセット</button>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="study" class="view">
+    <div class="study-top">
+      <button class="xbtn" id="quitStudy">✕ 終了</button>
+      <div class="qbar"><i id="qbarFill"></i></div>
+      <span class="qcount" id="qCount">0 / 0</span>
+    </div>
+    <div id="cardHost"></div>
+  </section>
+
+  <!-- LIST -->
+  <section id="list" class="view">
+    <input class="search" id="searchBox" placeholder="🔍 日本語・英語・パターンで検索…">
+    <div class="list-filter">
+      <button class="chip sel" data-lf="all">すべて</button>
+      <button class="chip" data-lf="unmastered">未マスター</button>
+      <button class="chip" data-lf="mastered">マスター済</button>
+      <button class="chip" data-lf="toggleEn">英語をぼかす（自己テスト）</button>
+    </div>
+    <div class="list-meta" id="listMeta"></div>
+    <div id="listHost"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [{"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is different from B in ＋名詞", "meaning": "…という点でAはBと異なる", "en": "Tokyo is different from Kyoto in atmosphere.", "ja": "東京は雰囲気の点で京都と異なる。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is different from B in ＋名詞", "meaning": "…という点でAはBと異なる", "en": "This book is different from the original version in length.", "ja": "この本は長さの点で原版と異なる。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is different from B in that S＋V", "meaning": "…するという点でAはBと異なる", "en": "Online classes are different from traditional classes in that students can study anywhere.", "ja": "オンライン授業は、学生がどこでも勉強できるという点で、従来の授業と異なる。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is different from B in that S＋V", "meaning": "…するという点でAはBと異なる", "en": "Humans are different from other animals in that they can use highly developed language.", "ja": "人間は、高度に発達した言語を使えるという点で、ほかの動物と異なる。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is similar to B in ＋名詞", "meaning": "…という点でAはBと似ている", "en": "This city is similar to Kyoto in size.", "ja": "この都市は規模の点で京都と似ている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is similar to B in ＋名詞", "meaning": "…という点でAはBと似ている", "en": "The two sisters are similar to each other in personality.", "ja": "その姉妹は性格の点で互いに似ている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is similar to B in that S＋V", "meaning": "…するという点でAはBと似ている", "en": "Smell is similar to music in that it is difficult to describe in words.", "ja": "匂いは、言葉で説明するのが難しいという点で音楽と似ている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is similar to B in that S＋V", "meaning": "…するという点でAはBと似ている", "en": "A school is similar to a small society in that its members must cooperate with one another.", "ja": "学校は、構成員が互いに協力しなければならないという点で、小さな社会と似ている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is superior to B in ＋名詞", "meaning": "…という点でAはBより優れている", "en": "This material is superior to plastic in durability.", "ja": "この素材は耐久性の点でプラスチックより優れている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is superior to B in ＋名詞", "meaning": "…という点でAはBより優れている", "en": "The new computer is superior to the old one in speed.", "ja": "新しいコンピューターは速度の点で古いものより優れている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is superior to B in that S＋V", "meaning": "…するという点でAはBより優れている", "en": "This electric car is superior to the previous model in that it uses less energy.", "ja": "この電気自動車は、消費エネルギーが少ないという点で以前のモデルより優れている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is superior to B in that S＋V", "meaning": "…するという点でAはBより優れている", "en": "Digital dictionaries are superior to paper dictionaries in that they allow users to search for words quickly.", "ja": "電子辞書は、単語をすばやく検索できるという点で紙の辞書より優れている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is inferior to B in ＋名詞", "meaning": "…という点でAはBより劣っている", "en": "This camera is inferior to that one in image quality.", "ja": "このカメラは画質の点であのカメラより劣っている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is inferior to B in ＋名詞", "meaning": "…という点でAはBより劣っている", "en": "The cheaper product is inferior to the more expensive one in durability.", "ja": "安い製品は耐久性の点で高価な製品より劣っている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is inferior to B in that S＋V", "meaning": "…するという点でAはBより劣っている", "en": "This method is inferior to the traditional one in that it takes more time.", "ja": "この方法は、より多くの時間がかかるという点で従来の方法より劣っている。"}, {"cat_num": "1", "cat_title": "…という点で、AはBと異なる・似ている・優れている・劣っている", "pattern": "A is inferior to B in that S＋V", "meaning": "…するという点でAはBより劣っている", "en": "The old system is inferior to the new one in that it cannot process large amounts of data.", "ja": "古いシステムは、大量のデータを処理できないという点で新しいものより劣っている。", "notes": ["superior / inferior / similar の後ろは than ではなく to。different の後ろは from。"]}, {"cat_num": "2", "cat_title": "動詞 differ from を使う表現", "pattern": "A differs from B in ＋名詞", "meaning": "", "en": "Japanese culture differs from American culture in many respects.", "ja": "日本文化は多くの点でアメリカ文化と異なる。"}, {"cat_num": "2", "cat_title": "動詞 differ from を使う表現", "pattern": "A differs from B in ＋名詞", "meaning": "", "en": "This plan differs from the previous one in cost.", "ja": "この計画は費用の点で以前の計画と異なる。"}, {"cat_num": "2", "cat_title": "動詞 differ from を使う表現", "pattern": "A differs from B in that S＋V", "meaning": "", "en": "This school differs from ordinary schools in that students can choose most of their subjects.", "ja": "この学校は、生徒がほとんどの科目を選べるという点で普通の学校と異なる。"}, {"cat_num": "2", "cat_title": "動詞 differ from を使う表現", "pattern": "A differs from B in that S＋V", "meaning": "", "en": "Humans differ from computers in that they have emotions.", "ja": "人間は感情を持つという点でコンピューターと異なる。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A is one thing, and B is another.", "meaning": "", "en": "Knowing something is one thing, and explaining it clearly is another.", "ja": "何かを知っていることと、それを明確に説明することは別物だ。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A is one thing, and B is another.", "meaning": "", "en": "Learning grammar is one thing, and using it in conversation is another.", "ja": "文法を学ぶことと、それを会話で使うことは別物だ。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A is one thing, and B is another.", "meaning": "", "en": "Making a plan is one thing, and carrying it out is another.", "ja": "計画を立てることと、それを実行することは別のことだ。", "notes": ["ここでの another は、後ろの thing が省略された形（… is another thing）。"]}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A and B are two different things.", "meaning": "", "en": "Writing and speaking are two different things.", "ja": "書くことと話すことは別物だ。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A and B are two different things.", "meaning": "", "en": "Intelligence and wisdom are two different things.", "ja": "知能と知恵は別物だ。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A and B are two different things.", "meaning": "", "en": "Being busy and being productive are two different things.", "ja": "忙しいことと生産的であることは別物だ。", "notes": ["two があるので thing ではなく things と複数形にする。"]}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A is completely different from B.", "meaning": "", "en": "Real life is completely different from life on social media.", "ja": "現実の生活は、SNS上の生活とはまったく異なる。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A is completely different from B.", "meaning": "", "en": "Teaching a subject is completely different from simply knowing it.", "ja": "ある科目を教えることは、単にそれを知っていることとはまったく異なる。"}, {"cat_num": "3", "cat_title": "AとBは別物だ", "pattern": "A is completely different from B.", "meaning": "", "en": "Living abroad is completely different from traveling abroad.", "ja": "外国で暮らすことは、外国を旅行することとはまったく異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from person to person.", "meaning": "", "en": "Ideas about happiness vary from person to person.", "ja": "幸福についての考え方は人によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from person to person.", "meaning": "", "en": "The best way to learn English varies from person to person.", "ja": "最もよい英語学習法は人によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from person to person.", "meaning": "", "en": "People's reactions to stress vary from person to person.", "ja": "ストレスに対する反応は人によって異なる。", "notes": ["person は無冠詞の単数形。× from a person to a person / × from people to people"]}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from country to country.", "meaning": "", "en": "Educational systems vary from country to country.", "ja": "教育制度は国によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from country to country.", "meaning": "", "en": "Attitudes toward work vary from country to country.", "ja": "仕事に対する考え方は国によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from country to country.", "meaning": "", "en": "Traffic rules vary from country to country.", "ja": "交通規則は国によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from culture to culture.", "meaning": "", "en": "Ideas about politeness vary from culture to culture.", "ja": "礼儀についての考え方は文化によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from culture to culture.", "meaning": "", "en": "Ways of expressing emotions vary from culture to culture.", "ja": "感情の表し方は文化によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "A varies from culture to culture.", "meaning": "", "en": "The meaning of gestures varies from culture to culture.", "ja": "身ぶりの意味は文化によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "differ from A to A（vary の代わりに differ）", "meaning": "", "en": "Opinions differ from person to person.", "ja": "意見は人によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "differ from A to A（vary の代わりに differ）", "meaning": "", "en": "School systems differ from country to country.", "ja": "学校制度は国によって異なる。"}, {"cat_num": "4", "cat_title": "AはBによって異なる・さまざまだ", "pattern": "differ from A to A（vary の代わりに differ）", "meaning": "", "en": "Communication styles differ from culture to culture.", "ja": "コミュニケーションの方法は文化によって異なる。", "notes": ["× … are various from person to person。various は「さまざまな」という形容詞で、この意味では使えない。"]}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on the ＋単数名詞", "meaning": "", "en": "The price varies depending on the season.", "ja": "価格は季節によって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on the ＋単数名詞", "meaning": "", "en": "The teaching method differs depending on the student.", "ja": "教え方は生徒によって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on the ＋単数名詞", "meaning": "", "en": "The amount of rainfall varies depending on the region.", "ja": "降水量は地域によって異なる。", "notes": ["特定の種類・条件を示すため、一般に the ＋単数名詞 を使う。"]}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on ＋疑問詞節", "meaning": "", "en": "The answer varies depending on who you ask.", "ja": "答えは誰に尋ねるかによって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on ＋疑問詞節", "meaning": "", "en": "The meaning of the word differs depending on how it is used.", "ja": "その単語の意味は、どのように使われるかによって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on ＋疑問詞節", "meaning": "", "en": "The time required varies depending on where you live.", "ja": "必要な時間は、どこに住んでいるかによって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on ＋疑問詞節", "meaning": "", "en": "The result may differ depending on what you choose.", "ja": "結果は何を選ぶかによって異なることがある。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on whether S＋V", "meaning": "", "en": "The amount of preparation needed varies depending on whether the event is held indoors or outdoors.", "ja": "必要な準備の量は、行事が屋内で行われるか屋外で行われるかによって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on whether S＋V", "meaning": "", "en": "The cost differs depending on whether you travel by train or by plane.", "ja": "費用は、電車で旅行するか飛行機で旅行するかによって異なる。"}, {"cat_num": "5", "cat_title": "A varies / differs depending on B", "pattern": "depending on whether S＋V", "meaning": "", "en": "The advice I give varies depending on whether the student is a beginner or an advanced learner.", "ja": "私が与える助言は、その生徒が初心者か上級者かによって異なる。"}, {"cat_num": "6", "cat_title": "Different B have different A.", "pattern": "", "meaning": "異なるBは、それぞれ異なるAを持っている", "en": "Different people have different ideas about happiness.", "ja": "人によって幸福についての考え方は異なる。"}, {"cat_num": "6", "cat_title": "Different B have different A.", "pattern": "", "meaning": "異なるBは、それぞれ異なるAを持っている", "en": "Different students have different learning styles.", "ja": "生徒によって学習方法は異なる。"}, {"cat_num": "6", "cat_title": "Different B have different A.", "pattern": "", "meaning": "異なるBは、それぞれ異なるAを持っている", "en": "Different countries have different educational systems.", "ja": "国によって教育制度は異なる。"}, {"cat_num": "6", "cat_title": "Different B have different A.", "pattern": "", "meaning": "異なるBは、それぞれ異なるAを持っている", "en": "Different cultures have different ways of expressing respect.", "ja": "文化によって敬意の表し方は異なる。"}, {"cat_num": "6", "cat_title": "Different B have different A.", "pattern": "", "meaning": "異なるBは、それぞれ異なるAを持っている", "en": "Different situations require different solutions.", "ja": "状況が異なれば、必要とされる解決策も異なる。", "notes": ["have だけでなく、意味に応じて require / need / produce なども使える。"]}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A is also the case with B.", "meaning": "", "en": "Many young people use social media every day, and this is also the case with older people.", "ja": "多くの若者は毎日SNSを使っているが、このことは高齢者にも当てはまる。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A is also the case with B.", "meaning": "", "en": "Exercise is important for adults, and this is also the case with children.", "ja": "運動は大人にとって重要だが、このことは子どもにも当てはまる。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A is also the case with B.", "meaning": "", "en": "Some students feel nervous before examinations, and this is also the case with experienced teachers before important presentations.", "ja": "試験前に緊張する生徒もいるが、重要な発表の前の経験豊富な教師にも同じことが当てはまる。", "notes": ["the case の the は省略できない。○ This is the case with children. / × This is case with children."]}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A is also true of B.", "meaning": "", "en": "Regular practice is necessary for musicians, and this is also true of athletes.", "ja": "定期的な練習は音楽家に必要だが、このことは運動選手についても言える。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A is also true of B.", "meaning": "", "en": "Children learn through experience, and this is also true of adults.", "ja": "子どもは経験を通して学ぶが、このことは大人にも当てはまる。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A is also true of B.", "meaning": "", "en": "Technology can improve our lives, but it can also create new problems. This is true of artificial intelligence as well.", "ja": "技術は私たちの生活を向上させる一方、新たな問題を生み出すこともある。このことは人工知能にも当てはまる。", "notes": ["true of ＋人・物 で「人・物についても当てはまる」。"]}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A also applies to B.", "meaning": "", "en": "This rule also applies to foreign students.", "ja": "この規則は外国人留学生にも適用される。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A also applies to B.", "meaning": "", "en": "The same principle applies to education.", "ja": "同じ原則が教育にも当てはまる。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A also applies to B.", "meaning": "", "en": "What I have said about children also applies to adults.", "ja": "私が子どもについて述べたことは大人にも当てはまる。"}, {"cat_num": "7", "cat_title": "AはBにも当てはまる・言える", "pattern": "A also applies to B.", "meaning": "", "en": "This advice applies not only to beginners but also to advanced learners.", "ja": "この助言は初心者だけでなく上級学習者にも当てはまる。", "notes": ["apply to は、規則・原則・説明・助言などが「適用される、当てはまる」というときに使いやすい。"]}];
+DATA.forEach((d,i)=> d.id=i);
+
+const CAT_SHORT = {
+  '1':'① 異なる/似/優劣 (in...)',
+  '2':'② differ from',
+  '3':'③ AとBは別物',
+  '4':'④ 〜によって異なる',
+  '5':'⑤ depending on',
+  '6':'⑥ Different B have…',
+  '7':'⑦ 〜にも当てはまる'
+};
+const CAT_ORDER = [...new Set(DATA.map(d=>d.cat_num))];
+const TOTAL = DATA.length;
+const MASTER = 3; // 言えた3回連続でマスター
+
+/* ---------- state ---------- */
+const LS='shunkan_eisakubun_v1';
+let S = load();
+function load(){
+  try{ const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.byId) return s; }catch(e){}
+  return {byId:{}, settings:{theme:'light', scope:'all', order:'seq', onlyUn:false}};
+}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+function rec(id){ return S.byId[id] || {box:0,correct:0,wrong:0,seen:0,last:0}; }
+function setRec(id,r){ S.byId[id]=r; }
+function isMastered(id){ return (S.byId[id]?.box||0) >= MASTER; }
+function masteredCount(ids){ return ids.filter(isMastered).length; }
+const idsInCat = c => DATA.filter(d=>d.cat_num===c).map(d=>d.id);
+const allIds = DATA.map(d=>d.id);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const el = (t,c,h)=>{ const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; };
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function norm(s){ return s.toLowerCase().replace(/[.,!?;:"'’“”()\-]/g,'').replace(/\s+/g,' ').trim(); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1600); }
+
+/* ---------- theme ---------- */
+function applyTheme(){ document.documentElement.setAttribute('data-theme', S.settings.theme); $('#themeBtn').textContent = S.settings.theme==='dark'?'☀️':'🌙'; }
+$('#themeBtn').onclick=()=>{ S.settings.theme = S.settings.theme==='dark'?'light':'dark'; save(); applyTheme(); };
+
+/* ---------- nav ---------- */
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); $('#'+id).classList.add('active'); window.scrollTo(0,0); }
+$('#goHome').onclick=()=>{ renderHome(); show('home'); };
+$('#navList').onclick=()=>{ renderList(); show('list'); };
+$('#toListLink').onclick=()=>{ renderList(); show('list'); };
+
+/* ---------- HOME ---------- */
+const RING_C = 2*Math.PI*64;
+function renderHome(){
+  // ring (overall)
+  const m = masteredCount(allIds), pct = TOTAL? Math.round(m/TOTAL*100):0;
+  const fg=$('#ringFg'); fg.style.strokeDasharray=RING_C; fg.style.strokeDashoffset=RING_C*(1-m/TOTAL);
+  $('#ringPct').textContent=pct+'%'; $('#ringSub').textContent='マスター '+m+'/'+TOTAL;
+  updateMini();
+  // chips
+  const host=$('#catChips'); host.innerHTML='';
+  const mkChip=(scope,label,ids)=>{
+    const c=el('button','chip'+(S.settings.scope===scope?' sel':''));
+    c.innerHTML = esc(label)+' <span class="cnt">'+masteredCount(ids)+'/'+ids.length+'</span>';
+    c.onclick=()=>{ S.settings.scope=scope; save(); renderHome(); };
+    host.appendChild(c);
+  };
+  mkChip('all','すべて', allIds);
+  CAT_ORDER.forEach(c=> mkChip(c, CAT_SHORT[c]||('カテゴリ'+c), idsInCat(c)) );
+  // order seg
+  document.querySelectorAll('#orderSeg button').forEach(b=> b.classList.toggle('sel', b.dataset.order===S.settings.order));
+  $('#onlyUn').checked = !!S.settings.onlyUn;
+  // start enabled?
+  $('#startBtn').disabled = buildQueue().length===0;
+}
+document.querySelectorAll('#orderSeg button').forEach(b=> b.onclick=()=>{ S.settings.order=b.dataset.order; save(); renderHome(); });
+$('#onlyUn').onchange=e=>{ S.settings.onlyUn=e.target.checked; save(); renderHome(); };
+function updateMini(){ $('#miniProg').textContent='マスター '+masteredCount(allIds)+' / '+TOTAL; }
+
+$('#resetLink').onclick=()=>{
+  if(confirm('すべての学習進捗を消去します。よろしいですか？')){ S.byId={}; save(); renderHome(); toast('進捗をリセットしました'); }
+};
+
+/* ---------- QUEUE ---------- */
+function buildQueue(){
+  let pool = (S.settings.scope==='all')? DATA.slice() : DATA.filter(d=>d.cat_num===S.settings.scope);
+  if(S.settings.onlyUn) pool = pool.filter(d=> !isMastered(d.id));
+  if(S.settings.order==='seq') pool.sort((a,b)=>a.id-b.id);
+  else if(S.settings.order==='random') shuffle(pool);
+  else if(S.settings.order==='weak') pool.sort((a,b)=>{
+    const ra=rec(a.id), rb=rec(b.id);
+    return (ra.box-rb.box) || (ra.seen-rb.seen) || (ra.last-rb.last) || (a.id-b.id);
+  });
+  return pool.map(d=>d.id);
+}
+
+/* ---------- STUDY ---------- */
+let Q=[], pos=0, revealed=false, sess=null;
+$('#startBtn').onclick=startSession;
+$('#quitStudy').onclick=()=>{ renderHome(); show('home'); };
+function startSession(){
+  Q=buildQueue();
+  if(!Q.length){ toast('出題できる例文がありません'); return; }
+  pos=0; sess={seen:0, good:0, gained:0};
+  show('study'); renderCard();
+}
+function renderCard(){
+  if(pos>=Q.length){ return renderSummary(); }
+  revealed=false;
+  const d=DATA[Q[pos]], r=rec(d.id);
+  $('#qbarFill').style.width=((pos)/Q.length*100)+'%';
+  $('#qCount').textContent=(pos+1)+' / '+Q.length;
+  const dots = Array.from({length:MASTER},(_,i)=>'<i class="'+(i<r.box?'on':'')+'"></i>').join('');
+  const host=$('#cardHost'); host.innerHTML='';
+  const c=el('div','card qcard');
+  c.innerHTML = `
+    <div class="qhead">
+      <span class="badge">${esc(CAT_SHORT[d.cat_num]||('カテゴリ'+d.cat_num))}</span>
+      <span class="dots">${dots}</span>
+    </div>
+    <div class="ja">${esc(d.ja)}</div>
+    ${ d.pattern ? `<button class="hintbtn" id="hintBtn">💡 ヒント（型）</button>
+      <div class="hint" id="hintBox"><span class="pat">${esc(d.pattern)}</span>${d.meaning?`<div class="mean">${esc(d.meaning)}</div>`:''}</div>` : ''}
+    <textarea class="answer-input" id="ans" placeholder="英語を入力（任意）— Enterで答え合わせ" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="spacer"></div>
+    <div class="reveal-area" id="revealArea"></div>
+    <div class="actions" id="actions">
+      <button class="btn btn-show" id="showBtn">答えを表示</button>
+    </div>
+    <div class="khint" id="khint"><kbd>Space</kbd> 答え表示</div>
+  `;
+  host.appendChild(c);
+  const hb=$('#hintBtn'); if(hb) hb.onclick=()=>{ $('#hintBox').classList.toggle('show'); };
+  $('#showBtn').onclick=doReveal;
+  const ta=$('#ans');
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); doReveal(); }});
+}
+function doReveal(){
+  if(revealed) return;
+  revealed=true;
+  const d=DATA[Q[pos]];
+  const typed=$('#ans').value;
+  $('#ans').blur();
+  let matchTag='';
+  if(typed.trim()){ matchTag = (norm(typed)===norm(d.en))
+      ? '<span class="match-tag ok">✓ 入力と一致！</span>'
+      : '<span class="match-tag no">入力と少し違います</span>'; }
+  let notes='';
+  if(d.notes && d.notes.length){ notes='<div class="notes">'+d.notes.map(n=>'<div class="note"><b>★</b><span>'+esc(n)+'</span></div>').join('')+'</div>'; }
+  $('#revealArea').innerHTML = `<div class="en">${esc(d.en)}</div>${matchTag}${notes}`;
+  $('#actions').innerHTML = `
+    <button class="btn btn-bad" id="badBtn">✗ まだ</button>
+    <button class="btn btn-good" id="goodBtn">✓ 言えた</button>`;
+  $('#badBtn').onclick=()=>grade(false);
+  $('#goodBtn').onclick=()=>grade(true);
+  $('#khint').innerHTML='<kbd>1</kbd> まだ ・ <kbd>2</kbd> 言えた';
+}
+function grade(good){
+  const d=DATA[Q[pos]]; const r=Object.assign({box:0,correct:0,wrong:0,seen:0,last:0}, rec(d.id));
+  const wasMastered = r.box>=MASTER;
+  r.seen++; r.last=Date.now();
+  if(good){ r.correct++; r.box=Math.min(r.box+1, MASTER); } else { r.wrong++; r.box=0; }
+  setRec(d.id,r); save();
+  sess.seen++; if(good) sess.good++;
+  if(!wasMastered && r.box>=MASTER){ sess.gained++; }
+  updateMini();
+  pos++; renderCard();
+}
+function renderSummary(){
+  $('#qbarFill').style.width='100%';
+  $('#qCount').textContent=Q.length+' / '+Q.length;
+  const acc = sess.seen? Math.round(sess.good/sess.seen*100):0;
+  const allMastered = masteredCount(allIds)===TOTAL;
+  const host=$('#cardHost'); host.innerHTML='';
+  const c=el('div','card summary');
+  c.innerHTML = `
+    <div class="big">${allMastered?'🏆':(acc>=80?'🎉':'💪')}</div>
+    <h2>${allMastered?'全例文マスター達成！':'セッション完了！'}</h2>
+    <p>${allMastered?'すばらしい！全'+TOTAL+'文を覚えました。':'お疲れさまでした。続けて定着させましょう。'}</p>
+    <div class="stat-grid">
+      <div class="stat"><b>${sess.seen}</b><span>学習した文</span></div>
+      <div class="stat"><b>${acc}%</b><span>言えた率</span></div>
+      <div class="stat"><b>+${sess.gained}</b><span>新たにマスター</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-show" id="againBtn" style="flex:1">もう一周</button>
+    </div>
+    <div class="subtle-links" style="margin-top:14px;">
+      <button id="sumHome">ホームへ戻る</button>
+    </div>`;
+  host.appendChild(c);
+  $('#againBtn').onclick=startSession;
+  $('#sumHome').onclick=()=>{ renderHome(); show('home'); };
+}
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(!$('#study').classList.contains('active')) return;
+  const inTextarea = document.activeElement && document.activeElement.id==='ans';
+  if(!revealed){
+    if(e.code==='Space' && !inTextarea){ e.preventDefault(); doReveal(); }
+  } else {
+    if(e.key==='1'){ e.preventDefault(); grade(false); }
+    else if(e.key==='2'||e.code==='Space'){ e.preventDefault(); grade(true); }
+  }
+});
+
+/* ---------- LIST ---------- */
+let listFilter='all', listBlur=false, listSearch='';
+function renderList(){
+  document.querySelectorAll('.list-filter [data-lf]').forEach(b=>{
+    if(b.dataset.lf==='toggleEn') b.classList.toggle('sel', listBlur);
+    else b.classList.toggle('sel', b.dataset.lf===listFilter);
+  });
+  const q=norm(listSearch);
+  const host=$('#listHost'); host.innerHTML='';
+  let shown=0;
+  CAT_ORDER.forEach(cat=>{
+    let items=DATA.filter(d=>d.cat_num===cat);
+    if(listFilter==='unmastered') items=items.filter(d=>!isMastered(d.id));
+    else if(listFilter==='mastered') items=items.filter(d=>isMastered(d.id));
+    if(q) items=items.filter(d=> norm(d.ja).includes(q)||norm(d.en).includes(q)||norm(d.pattern||'').includes(q)||norm(d.meaning||'').includes(q));
+    if(!items.length) return;
+    const g=el('div','catgroup');
+    g.appendChild(el('h3',null, esc(CAT_SHORT[cat]||('カテゴリ'+cat))));
+    const card=el('div','card');
+    card.appendChild(el('div','list-head','<span>日本語</span><span>英語</span>'));
+    items.forEach(d=>{
+      shown++;
+      const r=rec(d.id);
+      const dots=Array.from({length:MASTER},(_,i)=>'<i class="'+(i<r.box?'on':'')+'"></i>').join('');
+      const row=el('div','lrow'+(listBlur?' hide-en':'')+(isMastered(d.id)?' mastered':''));
+      row.innerHTML=`<div class="lcell"><div class="lja">${esc(d.ja)}</div><div class="ldots">${dots}</div></div>`+
+                    `<div class="lcell"><div class="len">${esc(d.en)}</div></div>`;
+      row.onclick=()=>{ if(listBlur) row.classList.toggle('hide-en'); };
+      card.appendChild(row);
+    });
+    g.appendChild(card); host.appendChild(g);
+  });
+  $('#listMeta').textContent = shown? (shown+' 件を表示'+(q?'（検索: 「'+listSearch+'」）':'')) : '';
+  if(!shown) host.appendChild(el('div','empty','該当する例文がありません'));
+}
+document.querySelectorAll('.list-filter [data-lf]').forEach(b=> b.onclick=()=>{
+  if(b.dataset.lf==='toggleEn') listBlur=!listBlur; else listFilter=b.dataset.lf;
+  renderList();
+});
+$('#searchBox').addEventListener('input',e=>{ listSearch=e.target.value; renderList(); });
+
+/* ---------- init ---------- */
+applyTheme();
+renderHome();
+</script>
+</body>
+</html>
